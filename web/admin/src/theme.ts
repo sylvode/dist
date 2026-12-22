@@ -2,7 +2,7 @@ import { ref, computed } from 'vue'
 
 type Theme = 'dark' | 'light'
 
-const THEME_KEY = 'fenfa_admin_theme'
+const THEME_KEY = 'dist_admin_theme'
 
 const savedTheme = localStorage.getItem(THEME_KEY)
 const currentTheme = ref<Theme>(savedTheme === 'light' ? 'light' : 'dark')

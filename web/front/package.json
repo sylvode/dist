@@ -1,5 +1,5 @@
 {
-  "name": "fenfa-front",
+  "name": "dist-front",
   "private": true,
   "type": "module",
   "scripts": {

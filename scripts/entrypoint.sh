@@ -9,4 +9,4 @@ for dir in /data /app/uploads; do
 done
 
 # Drop privileges and exec the server
-exec su-exec appuser /app/fenfa "$@"
+exec su-exec appuser /app/dist "$@"

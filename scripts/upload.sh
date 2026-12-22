@@ -1,11 +1,11 @@
 #!/bin/bash
-# upload.sh — Upload build artifacts to Fenfa distribution platform
+# upload.sh — Upload build artifacts to Dist distribution platform
 # Usage: bash scripts/upload.sh [android|ios|all]
 #   No argument defaults to "all" (Android + iOS)
 #
 # Environment variables:
-#   FENFA_HOST    — Upload URL (default: http://localhost:8000)
-#   FENFA_TOKEN   — Auth token (default: dev-upload-token)
+#   DIST_HOST    — Upload URL (default: http://localhost:8000)
+#   DIST_TOKEN   — Auth token (default: dev-upload-token)
 #   CHANGELOG     — Release notes
 #   CHANNEL       — Channel (default: internal)
 set -e
@@ -13,8 +13,8 @@ set -e
 cd "$(dirname "$0")/.."
 
 TARGET="${1:-all}"
-HOST="${FENFA_HOST:-http://localhost:8000}"
-TOKEN="${FENFA_TOKEN:-dev-upload-token}"
+HOST="${DIST_HOST:-http://localhost:8000}"
+TOKEN="${DIST_TOKEN:-dev-upload-token}"
 CHANNEL="${CHANNEL:-internal}"
 ENDPOINT="$HOST/smart-upload"
 
@@ -49,7 +49,7 @@ upload_file() {
     fi
 }
 
-echo "Fenfa Upload ($ENDPOINT)"
+echo "Dist Upload ($ENDPOINT)"
 echo ""
 
 UPLOADED=0

@@ -4,14 +4,14 @@
 
 ## 项目概述
 
-Fenfa 是一个自托管的多平台应用分发平台，支持 iOS、Android、macOS、Windows、Linux。技术栈：Go 1.23+ 后端 + SQLite，Vue 3 + Vite 前端。
+Dist 是一个自托管的多平台应用分发平台，支持 iOS、Android、macOS、Windows、Linux。技术栈：Go 1.23+ 后端 + SQLite，Vue 3 + Vite 前端。
 
 ## 开发命令
 
 ### 后端 (Go)
 ```bash
 go run ./cmd/server                    # 启动开发服务器 (端口 8000)
-go build -o bin/fenfa ./cmd/server     # 构建二进制文件
+go build -o bin/dist ./cmd/server     # 构建二进制文件
 ```
 
 ### 前端

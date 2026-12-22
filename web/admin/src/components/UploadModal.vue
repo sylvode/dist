@@ -169,7 +169,7 @@ const canUpload = computed(() => {
 
 onMounted(async () => {
   try {
-    const token = localStorage.getItem('fenfa_admin_token') || ''
+    const token = localStorage.getItem('dist_admin_token') || ''
     const res = await fetch('/admin/api/upload-config', {
       headers: { 'X-Auth-Token': token }
     })
@@ -258,7 +258,7 @@ async function handleUpload() {
   uploadResult.value = null
 
   try {
-    const token = localStorage.getItem('fenfa_admin_token') || ''
+    const token = localStorage.getItem('dist_admin_token') || ''
     const xhr = new XMLHttpRequest()
 
     xhr.upload.addEventListener('progress', (event) => {

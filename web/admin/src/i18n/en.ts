@@ -372,7 +372,7 @@ export default {
     organizationPlaceholder: 'Your Company Name',
     organizationHelp: 'Organization name displayed in UDID profile',
     bundleIdPrefix: 'Bundle ID Prefix',
-    bundleIdPrefixPlaceholder: 'com.yourcompany.fenfa',
+    bundleIdPrefixPlaceholder: 'com.yourcompany.dist',
     bundleIdPrefixHelp: 'Bundle ID prefix for UDID profile',
     saveButton: 'Save Settings',
     saving: 'Saving...',

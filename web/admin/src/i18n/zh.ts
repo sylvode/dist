@@ -372,7 +372,7 @@ export default {
     organizationPlaceholder: '您的公司名称',
     organizationHelp: 'UDID 描述文件中显示的组织名称',
     bundleIdPrefix: 'Bundle ID 前缀',
-    bundleIdPrefixPlaceholder: 'com.yourcompany.fenfa',
+    bundleIdPrefixPlaceholder: 'com.yourcompany.dist',
     bundleIdPrefixHelp: 'UDID 描述文件的 Bundle ID 前缀',
     saveButton: '保存设置',
     saving: '保存中...',

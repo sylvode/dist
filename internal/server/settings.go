@@ -5,7 +5,7 @@ import (
 	"strings"
 
 	"github.com/gin-gonic/gin"
-	"github.com/openprx/fenfa/internal/store"
+	"github.com/sylvode/dist/internal/store"
 	"gorm.io/gorm"
 )
 

@@ -7,8 +7,8 @@ import (
 	"path/filepath"
 
 	"github.com/gin-gonic/gin"
-	"github.com/openprx/fenfa/internal/config"
-	"github.com/openprx/fenfa/internal/store"
+	"github.com/sylvode/dist/internal/config"
+	"github.com/sylvode/dist/internal/store"
 	"gorm.io/gorm"
 )
 
@@ -114,7 +114,7 @@ func handleManifest(db *gorm.DB, cfg *config.Config) gin.HandlerFunc {
 
 		bundleID := variant.Identifier
 		if bundleID == "" {
-			bundleID = "com.fenfa.app"
+			bundleID = "org.sylvode.dist.app"
 		}
 
 		manifest := fmt.Sprintf(`<?xml version="1.0" encoding="UTF-8"?>

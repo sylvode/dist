@@ -1,13 +1,13 @@
 # iOS Re-signing Guide
 
-Fenfa distributes iOS apps via Ad-Hoc or Enterprise provisioning. For Ad-Hoc distribution, the IPA must be signed with a provisioning profile that includes the target device's UDID. This guide covers how to re-sign IPAs on your server using [zsign](https://github.com/nicklama/zsign).
+Dist distributes iOS apps via Ad-Hoc or Enterprise provisioning. For Ad-Hoc distribution, the IPA must be signed with a provisioning profile that includes the target device's UDID. This guide covers how to re-sign IPAs on your server using [zsign](https://github.com/nicklama/zsign).
 
 ## Overview
 
 ```
 Developer builds IPA (dev/app-store signed)
          ↓
-Upload to Fenfa (original IPA stored)
+Upload to Dist (original IPA stored)
          ↓
 User visits download page → binds UDID
          ↓
@@ -17,7 +17,7 @@ Admin regenerates provisioning profile (includes new UDID)
          ↓
 Re-sign IPA with zsign using new profile
          ↓
-Upload re-signed IPA to Fenfa → user can install
+Upload re-signed IPA to Dist → user can install
 ```
 
 ## Prerequisites
@@ -115,20 +115,20 @@ zsign -k cert.p12 -p "password" -m adhoc.mobileprovision \
   -o signed.ipa original.ipa
 ```
 
-## Workflow with Fenfa
+## Workflow with Dist
 
 ### Manual workflow
 
-1. **Collect UDIDs** — Users bind devices via Fenfa download page
+1. **Collect UDIDs** — Users bind devices via Dist download page
 2. **Export UDIDs** — Admin panel → UDID Devices → Export CSV
-3. **Register with Apple** — Add UDIDs in Apple Developer Portal (or use Fenfa's Apple API integration for auto-registration)
+3. **Register with Apple** — Add UDIDs in Apple Developer Portal (or use Dist's Apple API integration for auto-registration)
 4. **Regenerate profile** — Download updated Ad-Hoc provisioning profile
 5. **Re-sign IPA**:
    ```bash
    zsign -k cert.p12 -p "password" -m adhoc.mobileprovision \
      -o signed.ipa original.ipa
    ```
-6. **Upload to Fenfa** — Upload the re-signed IPA via admin panel or API:
+6. **Upload to Dist** — Upload the re-signed IPA via admin panel or API:
    ```bash
    curl -X POST https://your-domain.com/upload \
      -H "X-Auth-Token: your-upload-token" \
@@ -141,14 +141,14 @@ zsign -k cert.p12 -p "password" -m adhoc.mobileprovision \
 
 ```bash
 #!/bin/bash
-# re-sign and upload to Fenfa
+# re-sign and upload to Dist
 set -e
 
 CERT="/opt/signing/cert.p12"
 PASS="your-certificate-password"
 PROFILE="/opt/signing/adhoc.mobileprovision"
-FENFA_HOST="https://your-domain.com"
-FENFA_TOKEN="your-upload-token"
+DIST_HOST="https://your-domain.com"
+DIST_TOKEN="your-upload-token"
 VARIANT_ID="var_xxx"
 
 INPUT_IPA="$1"
@@ -164,9 +164,9 @@ SIGNED_IPA="/tmp/signed_$(date +%s).ipa"
 echo "Re-signing $INPUT_IPA..."
 zsign -k "$CERT" -p "$PASS" -m "$PROFILE" -o "$SIGNED_IPA" "$INPUT_IPA"
 
-echo "Uploading to Fenfa..."
-curl -X POST "$FENFA_HOST/upload" \
-  -H "X-Auth-Token: $FENFA_TOKEN" \
+echo "Uploading to Dist..."
+curl -X POST "$DIST_HOST/upload" \
+  -H "X-Auth-Token: $DIST_TOKEN" \
   -F "variant_id=$VARIANT_ID" \
   -F "version=$VERSION" \
   -F "app_file=@$SIGNED_IPA"
@@ -177,7 +177,7 @@ echo "Done."
 
 ### Using Apple API auto-registration
 
-Fenfa can automatically register devices with Apple Developer Portal. Configure in admin panel → Settings → Apple Developer:
+Dist can automatically register devices with Apple Developer Portal. Configure in admin panel → Settings → Apple Developer:
 
 1. Enter **API Key ID**, **Issuer ID**, **Team ID**
 2. Upload the **AuthKey .p8** file
@@ -194,7 +194,7 @@ zsign -k enterprise_cert.p12 -p "password" -m enterprise.mobileprovision \
   -o signed.ipa original.ipa
 ```
 
-Upload to Fenfa and any user can install directly without UDID binding.
+Upload to Dist and any user can install directly without UDID binding.
 
 ## Troubleshooting
 

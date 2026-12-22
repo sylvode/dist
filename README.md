@@ -1,10 +1,10 @@
 <p align="center">
-  <strong>Fenfa</strong> &nbsp;·&nbsp; Self-hosted app distribution platform
+  <strong>Dist</strong> &nbsp;·&nbsp; Self-hosted app distribution platform
 </p>
 
 <p align="center">
-  <a href="https://github.com/openprx/fenfa/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License"></a>
-  <a href="https://github.com/openprx"><img src="https://img.shields.io/badge/org-OpenPRX-8b5cf6" alt="OpenPRX"></a>
+  <a href="https://github.com/sylvode/dist/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License"></a>
+  <a href="https://github.com/sylvode"><img src="https://img.shields.io/badge/org-Sylvode-8b5cf6" alt="Sylvode"></a>
 </p>
 
 <p align="center">
@@ -13,9 +13,9 @@
 
 ---
 
-Fenfa (分发, "distribute" in Chinese) is a self-hosted distribution platform for iOS, Android, macOS, Windows, and Linux apps. Upload builds, get install pages with QR codes, and manage releases through a clean admin panel.
+Dist (分发, "distribute" in Chinese) is a self-hosted distribution platform for iOS, Android, macOS, Windows, and Linux apps. Upload builds, get install pages with QR codes, and manage releases through a clean admin panel.
 
-Part of the [OpenPRX](https://github.com/openprx) ecosystem — open-source infrastructure for development teams.
+Part of the [Sylvode](https://github.com/sylvode) ecosystem — open-source infrastructure for development teams.
 
 ## Features
 
@@ -35,7 +35,7 @@ Part of the [OpenPRX](https://github.com/openprx) ecosystem — open-source infr
 ### Docker (recommended)
 
 ```bash
-docker run -d --name fenfa -p 8000:8000 fenfa/fenfa:latest
+docker run -d --name dist -p 8000:8000 ghcr.io/sylvode/dist:latest
 ```
 
 Visit `http://localhost:8000/admin`, login with token `dev-admin-token`.
@@ -44,24 +44,24 @@ Visit `http://localhost:8000/admin`, login with token `dev-admin-token`.
 
 ```bash
 docker run -d \
-  --name fenfa \
+  --name dist \
   --restart=unless-stopped \
   -p 127.0.0.1:8000:8000 \
-  -e FENFA_ADMIN_TOKEN=your-secret-token \
-  -e FENFA_UPLOAD_TOKEN=your-upload-token \
-  -e FENFA_PRIMARY_DOMAIN=https://your-domain.com \
+  -e DIST_ADMIN_TOKEN=your-secret-token \
+  -e DIST_UPLOAD_TOKEN=your-upload-token \
+  -e DIST_PRIMARY_DOMAIN=https://your-domain.com \
   -v ./data:/data \
   -v ./uploads:/app/uploads \
-  fenfa/fenfa:latest
+  ghcr.io/sylvode/dist:latest
 ```
 
 Or mount a [`config.json`](docs/config.example.json) for full control:
 
 ```bash
-docker run -d --name fenfa -p 8000:8000 \
+docker run -d --name dist -p 8000:8000 \
   -v ./data:/data -v ./uploads:/app/uploads \
   -v ./config.json:/app/config.json:ro \
-  fenfa/fenfa:latest
+  ghcr.io/sylvode/dist:latest
 ```
 
 ### Build from source
@@ -78,8 +78,8 @@ Or manually:
 ```bash
 cd web/front && npm ci && npm run build && cd ../..
 cd web/admin && npm ci && npm run build && cd ../..
-go build -o fenfa ./cmd/server
-./fenfa
+go build -o dist ./cmd/server
+./dist
 ```
 
 ## Configuration
@@ -90,7 +90,7 @@ See [`docs/config.example.json`](docs/config.example.json) for all options. Full
 |-----|-------------|---------|
 | `server.port` | HTTP port | `8000` |
 | `server.primary_domain` | Public URL for manifests and callbacks | `http://localhost:8000` |
-| `server.organization` | Organization name in iOS profiles | `Fenfa Distribution` |
+| `server.organization` | Organization name in iOS profiles | `Dist Distribution` |
 | `server.data_dir` | Database directory | `data` |
 | `auth.admin_tokens` | Admin API tokens | `["dev-admin-token"]` |
 | `auth.upload_tokens` | Upload API tokens | `["dev-upload-token"]` |
@@ -101,11 +101,11 @@ Override config values without a file:
 
 | Variable | Description |
 |----------|-------------|
-| `FENFA_PORT` | HTTP port |
-| `FENFA_DATA_DIR` | Database directory |
-| `FENFA_PRIMARY_DOMAIN` | Public domain URL |
-| `FENFA_ADMIN_TOKEN` | Admin token |
-| `FENFA_UPLOAD_TOKEN` | Upload token |
+| `DIST_PORT` | HTTP port |
+| `DIST_DATA_DIR` | Database directory |
+| `DIST_PRIMARY_DOMAIN` | Public domain URL |
+| `DIST_ADMIN_TOKEN` | Admin token |
+| `DIST_UPLOAD_TOKEN` | Upload token |
 
 ### Storage
 
@@ -139,12 +139,12 @@ Auth via `X-Auth-Token` header. See [`docs/api-spec.md`](docs/api-spec.md) for d
 
 ## Links
 
-- [Documentation](https://docs.openprx.dev/en/fenfa/) — Full documentation (10 languages)
-- [Community](https://community.openprx.dev) — OpenPRX community forum
+- [Documentation](https://docs.sylvode.org/en/dist/) — Full documentation (10 languages)
+- [Community](https://github.com/sylvode/community) — Sylvode community forum
 
 ## Contributing
 
-Fenfa is part of [OpenPRX](https://github.com/openprx). Issues and pull requests welcome.
+Dist is part of [Sylvode](https://github.com/sylvode). Issues and pull requests welcome.
 
 ## License
 

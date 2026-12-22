@@ -11,10 +11,10 @@ import (
 	"gorm.io/driver/sqlite"
 	"gorm.io/gorm"
 
-	"github.com/openprx/fenfa/internal/config"
-	server "github.com/openprx/fenfa/internal/server"
-	"github.com/openprx/fenfa/internal/store"
-	web "github.com/openprx/fenfa/internal/web"
+	"github.com/sylvode/dist/internal/config"
+	server "github.com/sylvode/dist/internal/server"
+	"github.com/sylvode/dist/internal/store"
+	web "github.com/sylvode/dist/internal/web"
 )
 
 var (
@@ -24,7 +24,7 @@ var (
 
 func main() {
 	if len(os.Args) > 1 && (os.Args[1] == "-v" || os.Args[1] == "--version" || os.Args[1] == "version") {
-		fmt.Printf("fenfa %s (%s)\n", version, commit)
+		fmt.Printf("dist %s (%s)\n", version, commit)
 		return
 	}
 	cfg, _ := config.Load("config.json")
@@ -32,7 +32,7 @@ func main() {
 		log.Fatalf("mkdir data dir: %v", err)
 	}
 	if cfg.Server.DBPath == "" {
-		cfg.Server.DBPath = cfg.Server.DataDir + "/fenfa.db"
+		cfg.Server.DBPath = cfg.Server.DataDir + "/dist.db"
 	}
 
 	// Init DB (GORM + SQLite)
@@ -60,7 +60,7 @@ func main() {
 
 	port := cfg.Server.Port
 	if port == "" { port = "8000" }
-	log.Printf("fenfa listening on :%s", port)
+	log.Printf("dist listening on :%s", port)
 	if err := g.Run(":" + port); err != nil {
 		log.Fatal(err)
 	}

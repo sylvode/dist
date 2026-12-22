@@ -5,7 +5,7 @@ import (
 
 	"github.com/gin-gonic/gin"
 
-	"github.com/openprx/fenfa/internal/config"
+	"github.com/sylvode/dist/internal/config"
 )
 
 // RequireToken checks X-Auth-Token header against config tokens by scope

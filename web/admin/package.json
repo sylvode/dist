@@ -1,5 +1,5 @@
 {
-  "name": "fenfa-admin",
+  "name": "dist-admin",
   "private": true,
   "type": "module",
   "scripts": {

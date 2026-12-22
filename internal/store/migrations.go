@@ -44,7 +44,7 @@ func AutoMigrate(db *gorm.DB) error {
 			ID:               "default",
 			PrimaryDomain:    "http://localhost:8000",
 			SecondaryDomains: "[]", // Empty JSON array
-			Organization:     "Fenfa Distribution",
+			Organization:     "Dist Distribution",
 			UpdatedAt:        time.Now(),
 		}
 		if err := db.Create(&settings).Error; err != nil {

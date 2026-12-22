@@ -6,7 +6,7 @@ LDFLAGS  = -s -w -X main.version=$(VERSION) -X main.commit=$(COMMIT)
 
 # Build everything
 build: front admin
-	go build -ldflags="$(LDFLAGS)" -o fenfa ./cmd/server
+	go build -ldflags="$(LDFLAGS)" -o dist ./cmd/server
 
 # Build frontend only
 front:
@@ -17,7 +17,7 @@ admin:
 
 # Run server (builds frontend first if needed)
 run: build
-	./fenfa
+	./dist
 
 # Development: start backend only (frontend via vite dev)
 dev:
@@ -29,5 +29,5 @@ test:
 
 # Clean build artifacts
 clean:
-	rm -f fenfa
+	rm -f dist
 	rm -rf internal/web/dist

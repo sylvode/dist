@@ -10,7 +10,7 @@ const messages: Record<Locale, Messages> = {
   en
 }
 
-const LOCALE_KEY = 'fenfa_admin_locale'
+const LOCALE_KEY = 'dist_admin_locale'
 
 // Get saved locale or default to Chinese
 const savedLocale = localStorage.getItem(LOCALE_KEY) as Locale | null

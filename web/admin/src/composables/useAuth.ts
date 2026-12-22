@@ -1,6 +1,6 @@
 import { ref, computed, type Ref } from 'vue'
 
-const TOKEN_KEY = 'fenfa_admin_token'
+const TOKEN_KEY = 'dist_admin_token'
 const token = ref<string>(localStorage.getItem(TOKEN_KEY) || '')
 const isLoggedIn = computed(() => !!token.value)
 

@@ -1,14 +1,14 @@
 #!/bin/sh
 set -eu
 
-# Multi-arch build helper for fenfa
+# Multi-arch build helper for dist
 # Env:
-#   IMAGE       - image name (default: fenfa/fenfa)
+#   IMAGE       - image name (default: ghcr.io/sylvode/dist)
 #   TAG         - image tag (default: latest)
 #   PLATFORMS   - platforms to build (default: linux/amd64,linux/arm64)
 #   PUSH        - set to "true" to push to registry, otherwise --load local (default: false)
 
-IMAGE=${IMAGE:-fenfa/fenfa}
+IMAGE=${IMAGE:-ghcr.io/sylvode/dist}
 TAG=${TAG:-latest}
 PLATFORMS=${PLATFORMS:-linux/amd64,linux/arm64}
 PUSH=${PUSH:-false}

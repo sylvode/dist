@@ -1,10 +1,10 @@
 <p align="center">
-  <strong>Fenfa</strong> &nbsp;·&nbsp; 自托管应用分发平台
+  <strong>Dist</strong> &nbsp;·&nbsp; 自托管应用分发平台
 </p>
 
 <p align="center">
-  <a href="https://github.com/openprx/fenfa/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License"></a>
-  <a href="https://github.com/openprx"><img src="https://img.shields.io/badge/org-OpenPRX-8b5cf6" alt="OpenPRX"></a>
+  <a href="https://github.com/sylvode/dist/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License"></a>
+  <a href="https://github.com/sylvode"><img src="https://img.shields.io/badge/org-Sylvode-8b5cf6" alt="Sylvode"></a>
 </p>
 
 <p align="center">
@@ -13,9 +13,9 @@
 
 ---
 
-Fenfa（分发）是一个自托管的多平台应用分发系统，支持 iOS、Android、macOS、Windows、Linux。上传安装包后自动生成下载页面和二维码，通过管理后台统一管理。
+Dist是一个自托管的多平台应用分发系统，支持 iOS、Android、macOS、Windows、Linux。上传安装包后自动生成下载页面和二维码，通过管理后台统一管理。
 
-隶属于 [OpenPRX](https://github.com/openprx) 开源生态 — 面向开发团队的基础设施。
+隶属于 [Sylvode](https://github.com/sylvode) 开源生态 — 面向开发团队的基础设施。
 
 ## 特性
 
@@ -35,7 +35,7 @@ Fenfa（分发）是一个自托管的多平台应用分发系统，支持 iOS�
 ### Docker（推荐）
 
 ```bash
-docker run -d --name fenfa -p 8000:8000 fenfa/fenfa:latest
+docker run -d --name dist -p 8000:8000 ghcr.io/sylvode/dist:latest
 ```
 
 访问 `http://localhost:8000/admin`，使用默认 Token `dev-admin-token` 登录。
@@ -44,15 +44,15 @@ docker run -d --name fenfa -p 8000:8000 fenfa/fenfa:latest
 
 ```bash
 docker run -d \
-  --name fenfa \
+  --name dist \
   --restart=unless-stopped \
   -p 127.0.0.1:8000:8000 \
-  -e FENFA_ADMIN_TOKEN=你的管理密钥 \
-  -e FENFA_UPLOAD_TOKEN=你的上传密钥 \
-  -e FENFA_PRIMARY_DOMAIN=https://your-domain.com \
+  -e DIST_ADMIN_TOKEN=你的管理密钥 \
+  -e DIST_UPLOAD_TOKEN=你的上传密钥 \
+  -e DIST_PRIMARY_DOMAIN=https://your-domain.com \
   -v ./data:/data \
   -v ./uploads:/app/uploads \
-  fenfa/fenfa:latest
+  ghcr.io/sylvode/dist:latest
 ```
 
 也可以挂载 [`config.json`](docs/config.example.json) 进行完整配置。
@@ -71,8 +71,8 @@ make run     # 启动服务
 ```bash
 cd web/front && npm ci && npm run build && cd ../..
 cd web/admin && npm ci && npm run build && cd ../..
-go build -o fenfa ./cmd/server
-./fenfa
+go build -o dist ./cmd/server
+./dist
 ```
 
 ## 配置
@@ -85,11 +85,11 @@ go build -o fenfa ./cmd/server
 
 | 变量 | 说明 |
 |------|------|
-| `FENFA_PORT` | HTTP 端口 |
-| `FENFA_DATA_DIR` | 数据库目录 |
-| `FENFA_PRIMARY_DOMAIN` | 主域名 |
-| `FENFA_ADMIN_TOKEN` | 管理员 Token |
-| `FENFA_UPLOAD_TOKEN` | 上传 Token |
+| `DIST_PORT` | HTTP 端口 |
+| `DIST_DATA_DIR` | 数据库目录 |
+| `DIST_PRIMARY_DOMAIN` | 主域名 |
+| `DIST_ADMIN_TOKEN` | 管理员 Token |
+| `DIST_UPLOAD_TOKEN` | 上传 Token |
 
 ## 架构
 
@@ -108,7 +108,7 @@ web/admin/           管理后台 (Vue 3 + Vite)
 
 ## 参与贡献
 
-Fenfa 是 [OpenPRX](https://github.com/openprx) 的一部分，欢迎提交 Issue 和 Pull Request。
+Dist 是 [Sylvode](https://github.com/sylvode) 的一部分，欢迎提交 Issue 和 Pull Request。
 
 ## 开源协议
 

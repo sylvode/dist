@@ -8,7 +8,7 @@ import (
 	"github.com/gin-gonic/gin"
 	"gorm.io/gorm"
 
-	"github.com/openprx/fenfa/internal/store"
+	"github.com/sylvode/dist/internal/store"
 )
 
 // AppIcon serves the app icon as PNG under /icon/:appID.png

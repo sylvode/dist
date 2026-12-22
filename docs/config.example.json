@@ -7,9 +7,9 @@
       "https://cdn2.example.com"
     ],
     "organization": "Your Company Name",
-    "bundle_id_prefix": "com.yourcompany.fenfa",
+    "bundle_id_prefix": "com.yourcompany.dist",
     "data_dir": "data",
-    "db_path": "data/fenfa.db",
+    "db_path": "data/dist.db",
     "dev_proxy_front": "",
     "dev_proxy_admin": ""
   },

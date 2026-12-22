@@ -1,18 +1,18 @@
 #!/bin/sh
 set -eu
 
-# Run fenfa container with volumes mounted
+# Run dist container with volumes mounted
 # Env:
-#   IMAGE        - image reference (default: fenfa/fenfa:latest)
-#   NAME         - container name (default: fenfa)
+#   IMAGE        - image reference (default: ghcr.io/sylvode/dist:latest)
+#   NAME         - container name (default: dist)
 #   PORT         - host port to map to 8000 (default: 8000)
 #   BIND         - bind address (default: 127.0.0.1)
 #   DATA_DIR     - host path for database directory (default: "$PWD/data")
 #   UPLOADS_DIR  - host path for uploads directory (default: "$PWD/uploads")
 #   CONFIG_PATH  - host path to config.json (default: "$PWD/config.json")
 
-IMAGE=${IMAGE:-fenfa/fenfa:latest}
-NAME=${NAME:-fenfa}
+IMAGE=${IMAGE:-ghcr.io/sylvode/dist:latest}
+NAME=${NAME:-dist}
 PORT=${PORT:-8000}
 BIND=${BIND:-127.0.0.1}
 DATA_DIR=${DATA_DIR:-"$PWD/data"}
@@ -28,7 +28,7 @@ if [ ! -f "$CONFIG_PATH" ]; then
   "server": {
     "port": "8000",
     "data_dir": "/data",
-    "db_path": "/data/fenfa.db"
+    "db_path": "/data/dist.db"
   },
   "auth": {
     "admin_tokens": ["change-me"],

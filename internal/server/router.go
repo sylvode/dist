@@ -6,9 +6,9 @@ import (
 	"github.com/gin-gonic/gin"
 	"gorm.io/gorm"
 
-	"github.com/openprx/fenfa/internal/config"
-	"github.com/openprx/fenfa/internal/server/handlers"
-	"github.com/openprx/fenfa/internal/server/middleware"
+	"github.com/sylvode/dist/internal/config"
+	"github.com/sylvode/dist/internal/server/handlers"
+	"github.com/sylvode/dist/internal/server/middleware"
 )
 
 func RegisterRoutes(g *gin.Engine, db *gorm.DB, cfg *config.Config) {
@@ -118,7 +118,7 @@ func RegisterRoutes(g *gin.Engine, db *gorm.DB, cfg *config.Config) {
 
 	// Template test route
 	g.GET("/", func(c *gin.Context) {
-		c.HTML(http.StatusOK, "app.html", gin.H{"Title": "fenfa", "Message": "It works"})
+		c.HTML(http.StatusOK, "app.html", gin.H{"Title": "Dist", "Message": "It works"})
 	})
 
 	// Admin HTML page (public page; exports under /admin/exports require token)

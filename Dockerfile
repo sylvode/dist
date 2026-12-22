@@ -1,4 +1,4 @@
-# Multi-stage, multi-arch build for fenfa
+# Multi-stage, multi-arch build for dist
 # Frontend build (Node)
 FROM node:20-alpine AS node-builder
 WORKDIR /src
@@ -18,7 +18,7 @@ COPY --from=node-builder /src/internal/web/dist /src/internal/web/dist
 # Build server binary
 ARG VERSION=dev
 ARG COMMIT=none
-RUN go build -ldflags="-s -w -X main.version=${VERSION} -X main.commit=${COMMIT}" -o /out/fenfa ./cmd/server
+RUN go build -ldflags="-s -w -X main.version=${VERSION} -X main.commit=${COMMIT}" -o /out/dist ./cmd/server
 
 # Runtime image
 FROM alpine:3.22.2
@@ -26,12 +26,12 @@ RUN apk add --no-cache ca-certificates sqlite-libs tzdata su-exec \
     && adduser -D -H -u 10001 appuser
 WORKDIR /app
 # Copy binary and entrypoint
-COPY --from=go-builder /out/fenfa /app/fenfa
+COPY --from=go-builder /out/dist /app/dist
 COPY scripts/entrypoint.sh /app/entrypoint.sh
 RUN chmod +x /app/entrypoint.sh
 # Declare volumes for persistence (db under /data, uploads under /app/uploads)
 VOLUME ["/data", "/app/uploads"]
-ENV FENFA_DATA_DIR=/data
+ENV DIST_DATA_DIR=/data
 EXPOSE 8000
 # Start as root, entrypoint chowns then drops to appuser
 ENTRYPOINT ["/app/entrypoint.sh"]

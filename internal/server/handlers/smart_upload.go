@@ -12,8 +12,8 @@ import (
 	"github.com/gin-gonic/gin"
 	"gorm.io/gorm"
 
-	"github.com/openprx/fenfa/internal/config"
-	"github.com/openprx/fenfa/internal/store"
+	"github.com/sylvode/dist/internal/config"
+	"github.com/sylvode/dist/internal/store"
 )
 
 // SmartUpload handles one-step upload: saves the original file first,

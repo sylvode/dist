@@ -27,9 +27,9 @@ import (
 	"gorm.io/gorm"
 	"howett.net/plist"
 
-	"github.com/openprx/fenfa/internal/config"
-	s3client "github.com/openprx/fenfa/internal/s3"
-	"github.com/openprx/fenfa/internal/store"
+	"github.com/sylvode/dist/internal/config"
+	s3client "github.com/sylvode/dist/internal/s3"
+	"github.com/sylvode/dist/internal/store"
 )
 
 // uploadParams holds the metadata for an upload operation.

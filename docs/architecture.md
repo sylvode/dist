@@ -2,7 +2,7 @@
 
 ## Overview
 
-Fenfa is a self-hosted app distribution platform. It follows a simple monolithic architecture: a single Go binary serves the API, admin panel, and public download pages.
+Dist is a self-hosted app distribution platform. It follows a simple monolithic architecture: a single Go binary serves the API, admin panel, and public download pages.
 
 ```
                     ┌─────────────────────────┐
@@ -11,7 +11,7 @@ Fenfa is a self-hosted app distribution platform. It follows a simple monolithic
                     └───────────┬─────────────┘
                                 │
                     ┌───────────▼─────────────┐
-                    │     Fenfa Server         │
+                    │     Dist Server         │
                     │     (Go + Gin)           │
                     │                          │
                     │  ┌─────────────────────┐ │
@@ -88,7 +88,7 @@ Request → Gin Router → Auth Middleware → Handler → GORM → SQLite
 
 ```
 User visits page → Binds UDID → Admin registers device
-→ Re-signs IPA with new profile → Uploads to Fenfa → User installs
+→ Re-signs IPA with new profile → Uploads to Dist → User installs
 ```
 
 See [ios-signing.md](ios-signing.md) for the complete re-signing guide.

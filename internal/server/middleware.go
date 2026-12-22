@@ -4,7 +4,7 @@ import (
 	"net/http"
 
 	"github.com/gin-gonic/gin"
-	"github.com/openprx/fenfa/internal/config"
+	"github.com/sylvode/dist/internal/config"
 )
 
 // authMiddleware checks X-Auth-Token header against the configured tokens.
