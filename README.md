@@ -13,7 +13,7 @@
 
 ---
 
-Dist (分发, "distribute" in Chinese) is a self-hosted distribution platform for iOS, Android, macOS, Windows, and Linux apps. Upload builds, get install pages with QR codes, and manage releases through a clean admin panel.
+Dist is a self-hosted distribution platform for iOS, Android, macOS, Windows, and Linux apps. Upload builds, get install pages with QR codes, and manage releases through a clean admin panel.
 
 Part of the [Sylvode](https://github.com/sylvode) ecosystem — open-source infrastructure for development teams.
 
